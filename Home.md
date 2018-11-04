@@ -12,3 +12,13 @@ git remote add upstream https://github.com/WordPress/wordpress-develop.git
 ```
 
 In order to use the app beyond a purely read-only capacity, you'll need to log in using your GitHub account.  Permissions for write operations in the app are based on a whitelist of GitHub user IDs.
+
+Updating the commit data the app uses currently needs to be done manually.  Here's how (from within a `ClassicPress/ClassicPress` repo copy):
+
+```
+git remote add upstream https://github.com/WordPress/wordpress-develop.git
+git fetch upstream
+git push origin upstream/master:wp-trunk
+git push origin upstream/4.9:wp-4.9
+git push origin upstream/5.0:wp-5.0
+```
